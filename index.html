@@ -213,8 +213,8 @@
   <section class="mini-layer" id="opacityPopup" hidden aria-hidden="true">
     <form class="mini-card opacity-card readability-surface" id="opacityForm">
       <h2>UI Opacity</h2>
-      <p>Enter a value from 0 to 100 in 0.5% steps.</p>
-      <input id="opacityExactInput" type="number" min="0" max="100" step="0.5" inputmode="decimal">
+      <p>Enter any value from 0 to 100.</p>
+      <input id="opacityExactInput" type="number" min="0" max="100" step="any" inputmode="decimal">
       <div class="mini-actions">
         <button class="button secondary" type="button" data-close-mini="opacityPopup">Cancel</button>
         <button class="button primary" type="submit">Set</button>
@@ -442,10 +442,13 @@
   function normalizeOpacity(value){
     const number = Number(value);
     if (!Number.isFinite(number)) return 65;
-    return Math.max(0, Math.min(100, Math.round(number * 2) / 2));
+    return Math.max(0, Math.min(100, number));
   }
 
-  function formatOpacity(value){ return Number.isInteger(value) ? String(value) : value.toFixed(1); }
+  function formatOpacity(value){
+    if (Number.isInteger(value)) return String(value);
+    return String(Number(value.toFixed(4)));
+  }
 
   function updateOpacity(value, persist = true){
     const opacity = normalizeOpacity(value);
@@ -554,6 +557,8 @@
   function openPanel(id){
     const panel = $(id);
     if (!panel) return;
+    mainContent.classList.add("modal-hidden");
+    hardBlock.classList.add("modal-hidden");
     panel.hidden = false;
     panel.setAttribute("aria-hidden", "false");
     body.classList.add("modal-open");
@@ -567,7 +572,11 @@
     panel.setAttribute("aria-hidden", "true");
     setTimeout(() => {
       panel.hidden = true;
-      if (!document.querySelector(".panel-layer.visible, .mini-layer.visible")) body.classList.remove("modal-open");
+      if (!document.querySelector(".panel-layer.visible, .mini-layer.visible")) {
+        body.classList.remove("modal-open");
+        mainContent.classList.remove("modal-hidden");
+        hardBlock.classList.remove("modal-hidden");
+      }
     }, 170);
   }
 
@@ -585,7 +594,11 @@
     layer.setAttribute("aria-hidden", "true");
     setTimeout(() => {
       layer.hidden = true;
-      if (!document.querySelector(".panel-layer.visible, .mini-layer.visible")) body.classList.remove("modal-open");
+      if (!document.querySelector(".panel-layer.visible, .mini-layer.visible")) {
+        body.classList.remove("modal-open");
+        mainContent.classList.remove("modal-hidden");
+        hardBlock.classList.remove("modal-hidden");
+      }
     }, 150);
   }
 
