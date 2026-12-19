@@ -1,2982 +1,759 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-  >
-
-  <title>Skylark (Edition 27)</title>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Skylark — Edition 27</title>
+  <link rel="icon" href="web-icon">
+  <link rel="apple-touch-icon" href="web-icon">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<!-- =========================================================
-     HARD BLOCK
-========================================================= -->
-
-<div id="hardBlock" class="hard-block" hidden>
-
-  <section class="hard-block-card">
-
-    <h1 id="hardBlockTitle">
-      Device not supported
-    </h1>
-
-    <p id="hardBlockMessage">
-      Skylark requires a supported Apple device.
-    </p>
-
-  </section>
-
-</div>
-
-
-<!-- =========================================================
-     MAIN UI
-========================================================= -->
-
-<main
-  class="container"
-  id="mainContent"
->
-
-  <section
-    class="card opacity-card"
-    id="mainCard"
-  >
-
-    <h1>
-      Skylark (Edition 27)
-    </h1>
-
-    <p
-      id="supportedVersion"
-      class="supported-version"
-    >
-      Loading compatibility…
-    </p>
-
-    <p
-      id="skylarkVersion"
-      class="skylark-version"
-    >
-      Loading version…
-    </p>
-
-
-    <div
-      id="macNotice"
-      class="notice mac-notice"
-      hidden
-    >
-
-      <strong>
-        Mac Compatibility
-      </strong>
-
-      <p>
-        Skylark may run through Shortcuts on macOS,
-        but the experience may differ from iPhone or iPad.
-      </p>
-
-    </div>
-
-
-    <div
-      id="betaNotice"
-      class="notice beta-notice"
-      hidden
-    >
-
-      <strong>
-        Beta Software
-      </strong>
-
-      <p>
-        This version of Skylark is currently in beta.
-        Features may change and issues may occur.
-      </p>
-
-    </div>
-
-
-    <div
-      id="editionAlert"
-      class="notice alert-notice"
-      hidden
-    >
-
-      <strong>
-        Notice
-      </strong>
-
-      <p id="editionAlertText"></p>
-
-    </div>
-
-
-    <div
-      id="eolNotice"
-      class="notice eol-notice"
-      hidden
-    >
-
-      <strong>
-        End of Life
-      </strong>
-
-      <p>
-        This edition of Skylark is no longer supported.
-      </p>
-
-    </div>
-
-
-    <button
-      class="main-btn"
-      id="mainBtn"
-      type="button"
-      disabled
-    >
-      Loading…
-    </button>
-
-
-    <p
-      class="find-edition"
-      id="findEdition"
-      hidden
-    >
-
-      Find your
-
-      <a
-        href="https://skylark-inc.github.io/FindEdition/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        supported edition
-      </a>
-
-    </p>
-
-
-    <div class="sub-buttons">
-
-      <button
-        type="button"
-        onclick="openSettings()"
-      >
-        Settings
-      </button>
-
-      <button
-        type="button"
-        onclick="openWhatsNew()"
-      >
-        What’s New
-      </button>
-
-      <button
-        class="requirements-button"
-        type="button"
-        onclick="openRequirements()"
-      >
-        Requirements
-      </button>
-
-    </div>
-
-
-    <a
-      id="editionSocialLink"
-      class="edition-social-link"
-      href="https://x.com/Skylrkedition7"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Follow @Skylrkedition7
-    </a>
-
-
-    <div class="credits">
-
-      <a
-        href="https://x.com/UseSkylark"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        © Skylark Inc
-      </a>
-
-      <span>•</span>
-
-      <a
-        href="https://x.com/terralinkslabs"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        © Terralinkslabs
-      </a>
-
-    </div>
-
-  </section>
-
-</main>
-
-
-<!-- =========================================================
-     SETTINGS
-========================================================= -->
-
-<div
-  id="settingsPanel"
-  class="overlay settings-overlay"
->
-
-  <section
-    class="settings-card opacity-card"
-    id="settingsCard"
-  >
-
-    <h2>
-      Settings
-    </h2>
-
-
-    <div class="setting-row">
-
-      <strong>
-        Dark Mode
-      </strong>
-
-      <label class="switch">
-
-        <input
-          type="checkbox"
-          id="darkToggle"
-        >
-
-        <span class="toggle-slider"></span>
-
-      </label>
-
-    </div>
-
-
-    <div class="divider"></div>
-
-
-    <div class="settings-section">
-
-      <div class="section-copy">
-
-        <h3>
-          Background
-        </h3>
-
-        <p>
-          Choose a Skylark theme or make it yours with an image
-          from your Photos or an image URL. Custom backgrounds
-          stay local to your device and aren't checked by Skylark.
-          You can use what you like, but please keep it respectful.
-        </p>
-
+  <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <section class="hard-block opacity-card" id="hardBlock" hidden aria-live="polite">
+      <h1 id="hardBlockTitle">Skylark</h1>
+      <p id="hardBlockMessage">Checking compatibility…</p>
+      <a class="button primary" href="https://skylark-inc.github.io">Back to Skylark</a>
+    </section>
+
+    <section id="mainContent" class="main-content" hidden>
+      <div class="card opacity-card readability-surface" id="mainCard">
+        <header class="hero-copy">
+          <h1>Skylark (Edition <span class="edition-number">27</span>)</h1>
+          <p class="platform-line" id="supportedVersion">Checking compatibility…</p>
+          <p class="version-line" id="skylarkVersion">Loading version…</p>
+        </header>
+
+        <div class="notice mac" id="macNotice" hidden>
+          <strong>Using a Mac?</strong>
+          <span>Skylark can run through Shortcuts on macOS, but the experience may differ from iPhone or iPad.</span>
+        </div>
+
+        <div class="notice beta" id="betaNotice" hidden>
+          <strong>Beta release</strong>
+          <span>This edition is in beta. Some features may change or be less stable. The latest available software beta is recommended.</span>
+        </div>
+
+        <div class="notice alert" id="editionAlert" hidden>
+          <strong>Skylark notice</strong>
+          <span id="editionAlertMessage"></span>
+        </div>
+
+        <div class="notice eol" id="eolNotice" hidden>
+          <strong>End of Life</strong>
+          <span>This edition is no longer supported and some features or services may no longer function.</span>
+          <div class="notice-links">
+            <a href="https://skylark-inc.github.io/NonServer/">Available non-server releases</a>
+            <a href="https://skylark-inc.github.io/Support/Obsolete/">Learn about obsolete releases</a>
+          </div>
+        </div>
+
+        <a class="button primary main-button" id="mainBtn" href="#" aria-disabled="true">Checking compatibility…</a>
+        <a class="find-edition" id="findEditionLink" href="https://skylark-inc.github.io/FindEdition" hidden>Find the right edition</a>
+
+        <div class="action-grid">
+          <button class="button secondary" type="button" data-open-panel="settingsPanel">Settings</button>
+          <button class="button secondary" type="button" data-open-panel="whatsNewPanel">What’s New</button>
+          <button class="button secondary full" type="button" data-open-panel="requirementsPanel">Requirements</button>
+        </div>
+
+        <div class="edition-social">
+          <span>Edition 27 updates</span>
+          <a href="https://x.com/Skylrkedition7" target="_blank" rel="noopener">@Skylrkedition7</a>
+        </div>
+
+        <nav class="quick-links" aria-label="Quick links">
+          <a href="https://skylark-inc.github.io">Home</a>
+          <a href="https://skylark-inc.github.io/Support/">Support</a>
+        </nav>
+
+        <footer class="credits">
+          <a href="https://x.com/UseSkylark" target="_blank" rel="noopener">@UseSkylark</a>
+          <span>•</span>
+          <a href="https://x.com/Terralinkslabs" target="_blank" rel="noopener">@Terralinkslabs</a>
+          <span>•</span>
+          <span>© Skylark <span id="copyrightYear"></span></span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel-layer" id="settingsPanel" hidden aria-hidden="true">
+    <div class="panel-card settings-card opacity-card readability-surface" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="panel-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="icon-button" type="button" data-close-panel="settingsPanel" aria-label="Close Settings">×</button>
       </div>
 
-
-      <div class="theme-grid">
-
-        <button
-          type="button"
-          data-background="default"
-          onclick="applyBackground('default')"
-        >
-          Default
-        </button>
-
-        <button
-          type="button"
-          data-background="Ella"
-          onclick="applyBackground('Ella')"
-        >
-          Ella
-        </button>
-
-        <button
-          type="button"
-          data-background="Glitter"
-          onclick="applyBackground('Glitter')"
-        >
-          Glitter
-        </button>
-
-        <button
-          type="button"
-          data-background="Car Wash"
-          onclick="applyBackground('Car Wash')"
-        >
-          Car Wash
-        </button>
-
-        <button
-          type="button"
-          id="ochaThemeButton"
-          data-background="おちゃ"
-          onclick="applyBackground('おちゃ')"
-        >
-          おちゃ
-        </button>
-
-        <button
-          type="button"
-          id="uploadedImageButton"
-          data-background="uploaded"
-          onclick="useUploadedImage()"
-          disabled
-        >
-          Uploaded Image
-        </button>
-
+      <div class="setting-row">
+        <div>
+          <strong>Dark Mode</strong>
+          <span>Use Skylark’s dark appearance.</span>
+        </div>
+        <label class="switch">
+          <input id="darkModeToggle" type="checkbox">
+          <span class="switch-track"></span>
+        </label>
       </div>
 
-
-      <label class="file-btn">
-
-        Your Photos
-
-        <input
-          type="file"
-          id="fileInput"
-          accept="image/*"
-        >
-
-      </label>
-
-
-      <button
-        class="settings-button"
-        type="button"
-        onclick="openURL()"
-      >
-        Image URL
-      </button>
-
-    </div>
-
-
-    <div class="divider"></div>
-
-
-    <div class="settings-section">
-
-      <div class="opacity-header">
-
-        <h3>
-          UI Opacity
-        </h3>
-
-        <button
-          id="opacityValue"
-          class="opacity-value"
-          type="button"
-          aria-label="Enter exact UI opacity"
-        >
-          65%
-        </button>
-
+      <div class="setting-row">
+        <div>
+          <strong>Readability Highlights</strong>
+          <span>Improves text and controls as UI opacity decreases.</span>
+        </div>
+        <label class="switch">
+          <input id="readabilityToggle" type="checkbox" checked>
+          <span class="switch-track"></span>
+        </label>
       </div>
 
+      <div class="settings-section">
+        <div class="section-heading">
+          <h3>Background</h3>
+          <p>Choose a Skylark theme or make it yours with an image from your Photos or an image URL. Custom backgrounds stay local to your device and aren't checked by Skylark. You can use what you like, but please keep it respectful.</p>
+        </div>
 
-      <p class="setting-description">
-        Adjust how transparent Skylark's interface appears
-        over your selected background.
-      </p>
+        <div class="theme-grid" id="themeGrid">
+          <button class="theme-button" type="button" data-theme="Default">
+            <img class="theme-thumb" id="defaultThemeThumb" alt="" aria-hidden="true">
+            <span>Default</span>
+          </button>
+          <button class="theme-button" type="button" data-theme="Ella">
+            <img class="theme-thumb" src="https://skylark-inc.github.io/Skylark-Edition27/Themes/Ella_202605_13-thumbnail.jpeg" alt="" aria-hidden="true">
+            <span>Ella</span>
+          </button>
+          <button class="theme-button" type="button" data-theme="Glitter">
+            <img class="theme-thumb" src="https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0144%202-thumbnail.jpeg" alt="" aria-hidden="true">
+            <span>Glitter</span>
+          </button>
+          <button class="theme-button" type="button" data-theme="Car Wash">
+            <img class="theme-thumb" src="https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0065-thumbnail.jpeg" alt="" aria-hidden="true">
+            <span>Car Wash</span>
+          </button>
+          <button class="theme-button" type="button" data-theme="おちゃ">
+            <img class="theme-thumb" src="https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0426-thumbnail.jpeg" alt="" aria-hidden="true">
+            <span>おちゃ</span>
+          </button>
+          <button class="theme-button" type="button" data-theme="Dollblush">
+            <img class="theme-thumb" src="https://skylark-inc.github.io/Skylark-Edition27/Themes/dollblush%202026-05-05T203755-3-thumbnail.JPG" alt="" aria-hidden="true">
+            <span>Dollblush</span>
+          </button>
+          <button class="theme-button" id="uploadedThemeButton" type="button" data-theme="Uploaded Image" disabled>
+            <span class="custom-thumb-placeholder" id="uploadedThemePlaceholder" aria-hidden="true">＋</span>
+            <img class="theme-thumb" id="uploadedThemeThumb" alt="" aria-hidden="true" hidden>
+            <span>Uploaded Image</span>
+          </button>
+        </div>
 
-
-      <div class="range-wrap">
-
-        <input
-          type="range"
-          id="opacitySlider"
-          min="0"
-          max="100"
-          step="1"
-          value="65"
-          aria-label="UI Opacity"
-        >
-
+        <div class="custom-background-actions">
+          <label class="button secondary file-button" for="photoInput">Your Photos</label>
+          <input id="photoInput" type="file" accept="image/*" hidden>
+          <button class="button secondary" id="openUrlPopup" type="button">Image URL</button>
+        </div>
       </div>
 
+      <div class="settings-section opacity-section">
+        <div class="opacity-title-row">
+          <div>
+            <h3>UI Opacity</h3>
+            <p>Adjust how much of the glass interface is visible.</p>
+          </div>
+          <button class="value-pill" id="opacityValueButton" type="button">65%</button>
+        </div>
 
-      <!--
-        This space always exists.
-
-        The warning changes visibility instead of being
-        inserted/removed from the layout. This prevents
-        the Settings UI from jumping around.
-      -->
-
-      <div class="opacity-warning-slot">
-
-        <p
-          id="opacityWarning"
-          class="warning independent-warning"
-        >
-          Lower UI opacity may make some text difficult to read
-          against certain backgrounds.
-        </p>
-
+        <div class="range-wrap">
+          <input id="opacitySlider" type="range" min="0" max="100" step="0.5" value="65" aria-label="UI opacity">
+          <div class="tick-row" id="opacityTicks" aria-hidden="true"></div>
+        </div>
+        <div class="range-labels" aria-hidden="true">
+          <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+        </div>
+        <div class="opacity-warning-slot">
+          <p class="opacity-warning" id="opacityWarning">Very low opacity can make controls harder to see. Readability Highlights will increase automatically.</p>
+        </div>
       </div>
 
+      <button class="button primary" type="button" data-close-panel="settingsPanel">Done</button>
     </div>
-
-
-    <button
-      class="close-button"
-      type="button"
-      onclick="closeSettings()"
-    >
-      Done
-    </button>
-
   </section>
 
-</div>
-
-
-<!-- =========================================================
-     EXACT OPACITY POPUP
-========================================================= -->
-
-<div
-  id="opacityPopup"
-  class="overlay"
->
-
-  <section class="popup-card">
-
-    <h3>
-      UI Opacity
-    </h3>
-
-    <p class="popup-description">
-      Enter a value from 0 to 100.
-    </p>
-
-
-    <div class="exact-opacity-row">
-
-      <input
-        type="number"
-        id="opacityInput"
-        min="0"
-        max="100"
-        step="1"
-        inputmode="numeric"
-        aria-label="Exact UI opacity"
-      >
-
-      <span>%</span>
-
+  <section class="panel-layer" id="whatsNewPanel" hidden aria-hidden="true">
+    <div class="panel-card opacity-card readability-surface" role="dialog" aria-modal="true" aria-labelledby="whatsNewTitle">
+      <div class="panel-header">
+        <div>
+          <h2 id="whatsNewTitle">What’s New</h2>
+          <p class="panel-subtitle" id="releaseDate"></p>
+        </div>
+        <button class="icon-button" type="button" data-close-panel="whatsNewPanel" aria-label="Close What’s New">×</button>
+      </div>
+      <div class="changelog" id="changelog"></div>
+      <button class="button primary" type="button" data-close-panel="whatsNewPanel">Done</button>
     </div>
-
-
-    <p
-      id="opacityInputError"
-      class="url-error"
-      hidden
-    ></p>
-
-
-    <div class="popup-actions">
-
-      <button
-        class="secondary-button"
-        type="button"
-        onclick="closeOpacityPopup()"
-      >
-        Cancel
-      </button>
-
-      <button
-        class="primary-button"
-        type="button"
-        onclick="applyExactOpacity()"
-      >
-        Apply
-      </button>
-
-    </div>
-
   </section>
 
-</div>
-
-
-<!-- =========================================================
-     WHAT'S NEW
-========================================================= -->
-
-<div
-  id="whatsNewPanel"
-  class="overlay"
->
-
-  <section class="whats-new-card">
-
-    <h2>
-      What’s New
-    </h2>
-
-    <div id="changelogContent"></div>
-
-    <button
-      class="close-button"
-      type="button"
-      onclick="closeWhatsNew()"
-    >
-      Back
-    </button>
-
-  </section>
-
-</div>
-
-
-<!-- =========================================================
-     REQUIREMENTS
-========================================================= -->
-
-<div
-  id="requirementsPanel"
-  class="overlay"
->
-
-  <section class="requirements-card">
-
-    <h2>
-      Requirements
-    </h2>
-
-
-    <ul class="requirements-list">
-
-      <li>
-
-        <strong>
-          Skylark Servers
-        </strong>
-
-        <p>
-          You must have access to Skylark servers.
-          If you do not have access,
-          <a
-            href="https://skylark-inc.github.io/Join/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            request an invite
-          </a>.
-        </p>
-
-      </li>
-
-
-      <li>
-
-        <strong>
-          Shortcuts Sharing
-        </strong>
-
-        <p>
-          Make sure the necessary Shortcuts sharing or security
-          permissions are enabled for your version of iOS or
-          iPadOS. Apple may change the name or location of these
-          settings between software versions.
-        </p>
-
-      </li>
-
-
-      <li>
-
-        <strong>
-          iCloud
-        </strong>
-
-        <p>
-          A valid Apple Account with iCloud enabled and available
-          is required for Skylark and Shortcuts functionality.
-        </p>
-
-      </li>
-
-    </ul>
-
-
-    <button
-      class="close-button"
-      type="button"
-      onclick="closeRequirements()"
-    >
-      Done
-    </button>
-
-  </section>
-
-</div>
-
-
-<!-- =========================================================
-     IMAGE URL POPUP
-========================================================= -->
-
-<div
-  id="urlPopup"
-  class="overlay"
->
-
-  <section class="popup-card">
-
-    <h3>
-      Image URL
-    </h3>
-
-    <p class="popup-description">
-      Enter a direct link to an image.
-    </p>
-
-
-    <div class="url-input-row">
-
-      <input
-        type="url"
-        id="urlInput"
-        placeholder="https://example.com/image.jpg"
-        autocomplete="off"
-      >
-
-      <button
-        type="button"
-        id="pasteButton"
-        onclick="pasteURL()"
-      >
-        Paste
-      </button>
-
+  <section class="panel-layer" id="requirementsPanel" hidden aria-hidden="true">
+    <div class="panel-card opacity-card readability-surface" role="dialog" aria-modal="true" aria-labelledby="requirementsTitle">
+      <div class="panel-header">
+        <h2 id="requirementsTitle">Requirements</h2>
+        <button class="icon-button" type="button" data-close-panel="requirementsPanel" aria-label="Close Requirements">×</button>
+      </div>
+      <div class="requirements-list">
+        <div class="requirement-item"><strong>Skylark server access</strong><span>You must have access to Skylark servers. If you do not, request access first.</span><a href="https://skylark-inc.github.io/Join">Join Skylark</a></div>
+        <div class="requirement-item"><strong>Shortcuts permissions</strong><span>Allow the security or sharing permissions required by Shortcuts on your version of iOS or iPadOS. Apple may change the setting name or location between releases.</span></div>
+        <div class="requirement-item"><strong>iCloud</strong><span>iCloud must be enabled and available because Skylark relies on iCloud-based functionality.</span></div>
+      </div>
+      <button class="button primary" type="button" data-close-panel="requirementsPanel">Done</button>
     </div>
-
-
-    <p
-      id="urlError"
-      class="url-error"
-      hidden
-    ></p>
-
-
-    <div class="popup-actions">
-
-      <button
-        class="secondary-button"
-        type="button"
-        onclick="closeURL()"
-      >
-        Cancel
-      </button>
-
-      <button
-        class="primary-button"
-        type="button"
-        onclick="applyURL()"
-      >
-        Apply
-      </button>
-
-    </div>
-
   </section>
 
-</div>
+  <section class="mini-layer" id="opacityPopup" hidden aria-hidden="true">
+    <form class="mini-card opacity-card readability-surface" id="opacityForm">
+      <h2>UI Opacity</h2>
+      <p>Enter a value from 0 to 100 in 0.5% steps.</p>
+      <input id="opacityExactInput" type="number" min="0" max="100" step="0.5" inputmode="decimal">
+      <div class="mini-actions">
+        <button class="button secondary" type="button" data-close-mini="opacityPopup">Cancel</button>
+        <button class="button primary" type="submit">Set</button>
+      </div>
+    </form>
+  </section>
 
+  <section class="mini-layer" id="urlPopup" hidden aria-hidden="true">
+    <form class="mini-card opacity-card readability-surface" id="urlForm">
+      <h2>Image URL</h2>
+      <p>Paste a direct image URL to use as your background.</p>
+      <input id="urlInput" type="url" inputmode="url" autocomplete="off" placeholder="https://…" required>
+      <div class="mini-actions">
+        <button class="button secondary" type="button" data-close-mini="urlPopup">Cancel</button>
+        <button class="button primary" type="submit">Use Image</button>
+      </div>
+    </form>
+  </section>
 
-<!-- =========================================================
-     TOAST
-========================================================= -->
+  <aside class="home-promo" id="homePromo" hidden aria-live="polite">
+    <div class="home-promo-icon">↗</div>
+    <div class="home-promo-copy">
+      <strong>Add Skylark to your Home Screen</strong>
+      <span id="homePromoText">Use the Share menu and choose Add to Home Screen for faster access.</span>
+    </div>
+    <button id="dismissHomePromo" type="button" aria-label="Dismiss">×</button>
+  </aside>
 
-<div
-  id="toast"
-  role="status"
-  aria-live="polite"
-></div>
-
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-
-/* ==========================================================
-   EASY CHANGELOG
-
-   FOR FUTURE UPDATES:
-   ONLY EDIT THIS SECTION.
-========================================================== */
-const CHANGELOG = {
-
-  releaseDate: "December 15, 2026",
-
-  items: [
-
-    {
-      title: "Skylark AI (Beta)",
-      description:
-        "Introducing Skylark AI, a new way to create wallpapers using Skylark’s in-house models, Apple Intelligence, or supported chatbots with Siri Shortcuts integration. Skylark AI is currently in beta and is subject to change in upcoming releases."
-    },
-
-    {
-      title: "nXt-Up",
-      description:
-        "Introducing nXt-Up, a new collection of in-house Skylark features designed to work with nXt. Set your wallpapers or easily use content you’ve saved with nXt throughout Skylark."
-    },
-
-    {
-      title: "Themes",
-      description:
-        "Themes is now out of beta."
-    },
-
-    {
-      title: "Currently Set",
-      description:
-        "Currently Set is now out of beta."
-    },
-
-    {
-      title: "Bug Fixes",
-      description:
-        "Includes bug fixes and other improvements."
-    }
-
-  ]
-
-};
-
-
-/* ==========================================================
-   CONFIGURATION
-========================================================== */
-
-const EDITION_NAME =
-  "Edition 27";
-
-const EDITIONS_JSON =
-  "https://skylark-inc.github.io/editions.json";
-
-const ERROR_URL =
-  "https://skylark-inc.github.io/Error";
-
-const SITE_MIN_IOS_MAJOR =
-  14;
-
-const SITE_MIN_IOS_MINOR =
-  3;
-
-const EDITION_X_URL =
-  "https://x.com/Skylrkedition7";
-
-const DEFAULT_BG =
-  "https://media.idownloadblog.com/wp-content/uploads/2017/06/iOS-10-3-3-wallpaper-1-iPad-AR72014.jpg";
-
-
-/* ==========================================================
-   BUILT-IN THEMES
-========================================================== */
-
-const THEMES = {
-
-  "Ella":
-    "https://skylark-inc.github.io/Skylark-Edition27/Themes/Ella_202605_13.jpeg",
-
-  "Glitter":
-    "https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0144%202.JPG",
-
-  "Car Wash":
-    "https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0065.jpeg",
-
-  "おちゃ":
-    "https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0426.jpeg"
-
-};
-
-
-/* ==========================================================
-   GLOBAL DATA
-========================================================== */
-
-let editionData = null;
-let toastTimer = null;
-let editionLoaded = false;
-
-
-/* ==========================================================
-   ELEMENTS
-========================================================== */
-
-const hardBlock =
-  document.getElementById("hardBlock");
-
-const hardBlockTitle =
-  document.getElementById("hardBlockTitle");
-
-const hardBlockMessage =
-  document.getElementById("hardBlockMessage");
-
-const mainContent =
-  document.getElementById("mainContent");
-
-const mainBtn =
-  document.getElementById("mainBtn");
-
-const findEdition =
-  document.getElementById("findEdition");
-
-const supportedVersion =
-  document.getElementById("supportedVersion");
-
-const skylarkVersion =
-  document.getElementById("skylarkVersion");
-
-const betaNotice =
-  document.getElementById("betaNotice");
-
-const editionAlert =
-  document.getElementById("editionAlert");
-
-const editionAlertText =
-  document.getElementById("editionAlertText");
-
-const eolNotice =
-  document.getElementById("eolNotice");
-
-const macNotice =
-  document.getElementById("macNotice");
-
-const settingsPanel =
-  document.getElementById("settingsPanel");
-
-const settingsCard =
-  document.getElementById("settingsCard");
-
-const whatsNewPanel =
-  document.getElementById("whatsNewPanel");
-
-const requirementsPanel =
-  document.getElementById("requirementsPanel");
-
-const urlPopup =
-  document.getElementById("urlPopup");
-
-const opacityPopup =
-  document.getElementById("opacityPopup");
-
-const urlInput =
-  document.getElementById("urlInput");
-
-const urlError =
-  document.getElementById("urlError");
-
-const fileInput =
-  document.getElementById("fileInput");
-
-const darkToggle =
-  document.getElementById("darkToggle");
-
-const opacitySlider =
-  document.getElementById("opacitySlider");
-
-const opacityValue =
-  document.getElementById("opacityValue");
-
-const opacityWarning =
-  document.getElementById("opacityWarning");
-
-const opacityInput =
-  document.getElementById("opacityInput");
-
-const opacityInputError =
-  document.getElementById("opacityInputError");
-
-const changelogContent =
-  document.getElementById("changelogContent");
-
-const uploadedImageButton =
-  document.getElementById("uploadedImageButton");
-
-const ochaThemeButton =
-  document.getElementById("ochaThemeButton");
-
-const editionSocialLink =
-  document.getElementById("editionSocialLink");
-
-
-editionSocialLink.href =
-  EDITION_X_URL;
-
-
-/* ==========================================================
-   TOAST
-========================================================== */
-
-function showToast(message){
-
-  const toast =
-    document.getElementById("toast");
-
-  toast.textContent =
-    message;
-
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer =
-    setTimeout(
-      () => {
-        toast.classList.remove("show");
-      },
-      2600
-    );
-
-}
-
-
-/* ==========================================================
-   DEVICE IDENTIFICATION
-========================================================== */
-
-function getDeviceType(){
-
-  const ua =
-    navigator.userAgent || "";
-
-  const platform =
-    navigator.platform || "";
-
-  const touchPoints =
-    navigator.maxTouchPoints || 0;
-
-
-  if(
-    /\(iPhone;\s*CPU\s+iPhone\s+OS/i.test(ua) ||
-    /iPhone|iPod/i.test(ua)
-  ){
-    return "iphone";
+(() => {
+  "use strict";
+
+  const EDITION_NAME = "Edition 27";
+  const EDITION_MAJOR = 27;
+  const EDITIONS_JSON = "https://skylark-inc.github.io/editions.json";
+  const ERROR_URL = "https://skylark-inc.github.io/Error";
+  const FIND_EDITION_URL = "https://skylark-inc.github.io/FindEdition";
+  const SITE_MIN_IOS_MAJOR = 14;
+  const SITE_MIN_IOS_MINOR = 3;
+  const DEFAULT_BG = "https://media.idownloadblog.com/wp-content/uploads/2017/06/iOS-10-3-3-wallpaper-1-iPad-AR72014.jpg";
+  const HOME_PROMO_DISMISS_KEY = "skylarkAddToHomeScreenDismissed";
+
+  const THEMES = {
+    "Ella": "https://skylark-inc.github.io/Skylark-Edition27/Themes/Ella_202605_13.jpeg",
+    "Glitter": "https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0144%202.JPG",
+    "Car Wash": "https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0065.jpeg",
+    "おちゃ": "https://skylark-inc.github.io/Skylark-Edition27/Themes/IMG_0426.jpeg",
+    "Dollblush": "https://skylark-inc.github.io/Skylark-Edition27/Themes/dollblush%202026-05-05T203755-3.JPG"
+  };
+
+  const CHANGELOG = {
+    releaseDate: "December 15, 2026",
+    items: [
+      { title: "Skylark AI (Beta)", description: "Introducing Skylark AI, a new way to create wallpapers using Skylark’s in-house models, Apple Intelligence, or supported chatbots with Siri Shortcuts integration. Skylark AI is currently in beta and is subject to change in upcoming releases." },
+      { title: "nXt-Up", description: "Introducing nXt-Up, a new collection of in-house Skylark features designed to work with nXt. Set your wallpapers or easily use content you’ve saved with nXt throughout Skylark." },
+      { title: "Themes", description: "Themes is now out of beta." },
+      { title: "Currently Set", description: "Currently Set is now out of beta." },
+      { title: "Bug Fixes", description: "Includes bug fixes and other improvements." }
+    ]
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const body = document.body;
+  const wallpaper = $("wallpaper");
+  const mainContent = $("mainContent");
+  const hardBlock = $("hardBlock");
+  const mainBtn = $("mainBtn");
+  const findEditionLink = $("findEditionLink");
+  const opacitySlider = $("opacitySlider");
+  const opacityValueButton = $("opacityValueButton");
+  const opacityWarning = $("opacityWarning");
+  let editionData = null;
+  let currentDevice = "unsupported";
+  let currentOS = null;
+  let toastTimer = null;
+  let loadComplete = false;
+
+  function safeStorageGet(key){ try { return localStorage.getItem(key); } catch { return null; } }
+  function safeStorageSet(key, value){ try { localStorage.setItem(key, value); } catch {} }
+  function safeStorageRemove(key){ try { localStorage.removeItem(key); } catch {} }
+
+  function showToast(message){
+    const toast = $("toast");
+    clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.hidden = false;
+    requestAnimationFrame(() => toast.classList.add("show"));
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => { toast.hidden = true; }, 180);
+    }, 2200);
   }
 
+  function getDeviceType(){
+    const ua = navigator.userAgent || "";
+    const platform = navigator.platform || "";
+    const touchPoints = Number(navigator.maxTouchPoints || 0);
 
-  if(
-    /\(iPad;\s*CPU\s+OS/i.test(ua) ||
-    /iPad/i.test(ua)
-  ){
-    return "ipad";
+    if (/\(iPhone;\s*CPU\s+iPhone\s+OS/i.test(ua) || /iPhone|iPod/i.test(ua)) return "iphone";
+    if (/\(iPad;\s*CPU\s+OS/i.test(ua) || /iPad/i.test(ua)) return "ipad";
+
+    const macStyle = platform === "MacIntel" || platform.startsWith("Mac") || /Macintosh/i.test(ua);
+    if (macStyle && touchPoints > 1) return "ipad";
+    if (macStyle) return "mac";
+
+    return "unsupported";
   }
 
+  function getOSVersion(){
+    const ua = navigator.userAgent || "";
+    const safariVersion = ua.match(/Version\/(\d+)(?:\.(\d+))?(?:\.(\d+))?/i);
+    if (safariVersion) return [Number(safariVersion[1] || 0), Number(safariVersion[2] || 0), Number(safariVersion[3] || 0)];
 
-  const isDesktopStyleIPad =
-    touchPoints > 1 &&
-    (
-      platform === "MacIntel" ||
-      platform.startsWith("Mac") ||
-      /Macintosh/i.test(ua)
-    );
-
-
-  if(isDesktopStyleIPad){
-    return "ipad";
-  }
-
-
-  if(
-    platform === "MacIntel" ||
-    platform.startsWith("Mac") ||
-    /Macintosh/i.test(ua)
-  ){
-    return "mac";
-  }
-
-
-  return "unsupported";
-
-}
-
-
-/* ==========================================================
-   OS VERSION
-========================================================== */
-
-function getIOSVersion(){
-
-  const ua =
-    navigator.userAgent || "";
-
-
-  const versionMatch =
-    ua.match(
-      /Version\/(\d+)(?:\.(\d+))?(?:\.(\d+))?/i
-    );
-
-
-  if(versionMatch){
-
-    return {
-      major:
-        parseInt(versionMatch[1] || "0",10),
-
-      minor:
-        parseInt(versionMatch[2] || "0",10),
-
-      patch:
-        parseInt(versionMatch[3] || "0",10)
-    };
-
-  }
-
-
-  const osMatch =
-    ua.match(
-      /(?:CPU\s+(?:iPhone\s+)?OS|iPhone\s+OS)\s+(\d+)(?:[_\.](\d+))?(?:[_\.](\d+))?/i
-    );
-
-
-  if(osMatch){
-
-    return {
-      major:
-        parseInt(osMatch[1] || "0",10),
-
-      minor:
-        parseInt(osMatch[2] || "0",10),
-
-      patch:
-        parseInt(osMatch[3] || "0",10)
-    };
-
-  }
-
-
-  return null;
-
-}
-
-
-/* ==========================================================
-   VERSION HELPERS
-========================================================== */
-
-function parseVersionString(value){
-
-  if(
-    value === null ||
-    value === undefined ||
-    value === ""
-  ){
+    const cpuVersion = ua.match(/(?:CPU(?: iPhone)? OS|iPhone OS)\s(\d+)[_.](\d+)(?:[_.](\d+))?/i);
+    if (cpuVersion) return [Number(cpuVersion[1] || 0), Number(cpuVersion[2] || 0), Number(cpuVersion[3] || 0)];
     return null;
   }
 
-
-  const parts =
-    String(value)
-      .split(".")
-      .map(
-        part =>
-          parseInt(part,10) || 0
-      );
-
-
-  return {
-    major:parts[0] || 0,
-    minor:parts[1] || 0,
-    patch:parts[2] || 0
-  };
-
-}
-
-
-function compareVersions(a,b){
-
-  const keys =
-    [
-      "major",
-      "minor",
-      "patch"
-    ];
-
-
-  for(const key of keys){
-
-    if(a[key] < b[key]){
-      return -1;
+  function compareVersions(a, b){
+    const left = Array.isArray(a) ? a : String(a || "0").split(".").map(Number);
+    const right = Array.isArray(b) ? b : String(b || "0").split(".").map(Number);
+    for (let i = 0; i < Math.max(left.length, right.length, 3); i++) {
+      const d = (left[i] || 0) - (right[i] || 0);
+      if (d !== 0) return d > 0 ? 1 : -1;
     }
+    return 0;
+  }
 
-    if(a[key] > b[key]){
-      return 1;
+  function getSiteAccess(){
+    currentDevice = getDeviceType();
+    currentOS = getOSVersion();
+    if (currentDevice === "unsupported") return { allowed:false, reason:"Skylark Edition release pages are available on supported Apple devices." };
+    if (currentDevice === "mac") return { allowed:true };
+    if (!currentOS) return { allowed:false, error:true };
+    if (compareVersions(currentOS, [SITE_MIN_IOS_MAJOR, SITE_MIN_IOS_MINOR, 0]) < 0) {
+      return { allowed:false, reason:"This release page requires iOS or iPadOS 14.3 or later." };
     }
-
+    return { allowed:true };
   }
 
-
-  return 0;
-
-}
-
-
-/* ==========================================================
-   SITE ACCESS
-========================================================== */
-
-function getSiteAccess(){
-
-  const device =
-    getDeviceType();
-
-
-  if(device === "unsupported"){
-
-    return {
-      allowed:false,
-      reason:"platform",
-      device
-    };
-
-  }
-
-
-  if(device === "mac"){
-
-    return {
-      allowed:true,
-      reason:null,
-      device:"mac",
-      version:null
-    };
-
-  }
-
-
-  const version =
-    getIOSVersion();
-
-
-  if(!version){
-
-    return {
-      allowed:false,
-      reason:"unknown-version",
-      device
-    };
-
-  }
-
-
-  const minimum = {
-    major:SITE_MIN_IOS_MAJOR,
-    minor:SITE_MIN_IOS_MINOR,
-    patch:0
-  };
-
-
-  if(
-    compareVersions(
-      version,
-      minimum
-    ) < 0
-  ){
-
-    return {
-      allowed:false,
-      reason:"old-version",
-      device,
-      version
-    };
-
-  }
-
-
-  return {
-    allowed:true,
-    reason:null,
-    device,
-    version
-  };
-
-}
-
-
-/* ==========================================================
-   RELEASE IDENTIFICATION
-========================================================== */
-
-function updateReleaseIdentification(){
-
-  const access =
-    getSiteAccess();
-
-
-  if(access.device === "iphone"){
-
-    supportedVersion.textContent =
-      "Skylark (Edition 27) for iOS 27";
-
-    return;
-
-  }
-
-
-  if(access.device === "ipad"){
-
-    supportedVersion.textContent =
-      "Skylark (Edition 27) for iPadOS 27";
-
-    return;
-
-  }
-
-
-  if(access.device === "mac"){
-
-    supportedVersion.textContent =
-      "Skylark (Edition 27)";
-
-    return;
-
-  }
-
-
-  supportedVersion.textContent =
-    "Compatibility unavailable";
-
-}
-
-
-/* ==========================================================
-   EDITION COMPATIBILITY
-========================================================== */
-
-function isEditionSupported(){
-
-  if(!editionData){
-    return false;
-  }
-
-
-  const access =
-    getSiteAccess();
-
-
-  if(!access.allowed){
-    return false;
-  }
-
-
-  if(access.device === "mac"){
+  function isEditionSupported(){
+    if (!editionData) return false;
+    if (currentDevice === "mac") return true;
+    if (!currentOS) return false;
+    const min = editionData.min || "0";
+    const max = editionData.max;
+    if (compareVersions(currentOS, min) < 0) return false;
+    if (max !== null && max !== undefined && String(max).trim() !== "" && compareVersions(currentOS, max) > 0) return false;
     return true;
   }
 
-
-  if(!access.version){
-    return false;
+  function platformLabel(){
+    if (currentDevice === "iphone") return `for iOS ${EDITION_MAJOR}`;
+    if (currentDevice === "ipad") return `for iPadOS ${EDITION_MAJOR}`;
+    return "for macOS";
   }
 
-
-  const minimum =
-    parseVersionString(
-      editionData.min
-    );
-
-
-  const maximum =
-    parseVersionString(
-      editionData.max
-    );
-
-
-  if(
-    minimum &&
-    compareVersions(
-      access.version,
-      minimum
-    ) < 0
-  ){
-    return false;
-  }
-
-
-  if(
-    maximum &&
-    compareVersions(
-      access.version,
-      maximum
-    ) > 0
-  ){
-    return false;
-  }
-
-
-  return true;
-
-}
-
-
-/* ==========================================================
-   DEVICE DOWNLOAD
-========================================================== */
-
-function getDeviceDownloadLink(){
-
-  if(!editionData){
+  function platformDownload(){
+    if (!editionData) return null;
+    if (currentDevice === "iphone") return editionData.link || null;
+    if (currentDevice === "ipad") return editionData.iPadOSLink || null;
     return null;
   }
 
-
-  const device =
-    getDeviceType();
-
-
-  if(device === "iphone"){
-    return editionData.link || null;
+  function disableMainButton(label){
+    mainBtn.textContent = label;
+    mainBtn.removeAttribute("href");
+    mainBtn.setAttribute("aria-disabled", "true");
+    mainBtn.classList.add("disabled");
   }
 
-
-  if(device === "ipad"){
-    return editionData.iPadOSLink || null;
+  function enableMainButton(label, href){
+    mainBtn.textContent = label;
+    mainBtn.href = href;
+    mainBtn.setAttribute("aria-disabled", "false");
+    mainBtn.classList.remove("disabled");
   }
 
-
-  return null;
-
-}
-
-
-/* ==========================================================
-   SITE GATE
-========================================================== */
-
-function applySiteGate(){
-
-  const access =
-    getSiteAccess();
-
-
-  if(access.allowed){
-
-    hardBlock.hidden =
-      true;
-
-    mainContent.hidden =
-      false;
-
-    macNotice.hidden =
-      access.device !== "mac";
-
-    updateReleaseIdentification();
-
-    return true;
-
-  }
-
-
-  mainContent.hidden =
-    true;
-
-  hardBlock.hidden =
-    false;
-
-
-  if(access.reason === "platform"){
-
-    hardBlockTitle.textContent =
-      "Device not supported";
-
-    hardBlockMessage.textContent =
-      "Skylark requires a supported Apple device.";
-
-  }
-
-  else if(access.reason === "old-version"){
-
-    hardBlockTitle.textContent =
-      "Device or Software version too old";
-
-    hardBlockMessage.textContent =
-      "Skylark requires iOS or iPadOS 14.3 or later.";
-
-  }
-
-  else{
-
-    hardBlockTitle.textContent =
-      "Software version unavailable";
-
-    hardBlockMessage.textContent =
-      "Skylark could not determine your iOS or iPadOS version.";
-
-  }
-
-
-  return false;
-
-}
-
-
-/* ==========================================================
-   ERROR FALLBACK
-========================================================== */
-
-const loadingTimeout =
-  setTimeout(
-    () => {
-
-      if(!editionLoaded){
-
-        window.location.replace(
-          ERROR_URL
-        );
-
-      }
-
-    },
-    30000
-  );
-
-
-/* ==========================================================
-   LOAD EDITION DATA
-========================================================== */
-
-async function loadEdition(){
-
-  try{
-
-    const response =
-      await fetch(
-        EDITIONS_JSON,
-        {
-          cache:"no-store"
-        }
-      );
-
-
-    if(!response.ok){
-
-      throw new Error(
-        "Could not retrieve editions.json"
-      );
-
-    }
-
-
-    const data =
-      await response.json();
-
-
-    if(!Array.isArray(data)){
-
-      throw new Error(
-        "Invalid editions.json"
-      );
-
-    }
-
-
-    editionData =
-      data.find(
-        item =>
-          item.edition ===
-          EDITION_NAME
-      );
-
-
-    if(!editionData){
-
-      throw new Error(
-        "Edition 27 unavailable"
-      );
-
-    }
-
-
-    editionLoaded =
-      true;
-
-
-    clearTimeout(
-      loadingTimeout
-    );
-
-
-    applyEditionData();
-
-  }
-
-  catch(error){
-
-    console.error(
-      "Could not load Edition 27:",
-      error
-    );
-
-
-    clearTimeout(
-      loadingTimeout
-    );
-
-
-    window.location.replace(
-      ERROR_URL
-    );
-
-  }
-
-}
-
-
-/* ==========================================================
-   APPLY EDITION DATA
-========================================================== */
-
-function applyEditionData(){
-
-  skylarkVersion.textContent =
-    editionData.version || "";
-
-
-  updateReleaseIdentification();
-
-
-  betaNotice.hidden =
-    editionData.beta !== true;
-
-
-  if(
-    editionData.alert === true &&
-    editionData.alertMessage
-  ){
-
-    editionAlertText.textContent =
-      editionData.alertMessage;
-
-    editionAlert.hidden =
-      false;
-
-  }
-
-  else{
-
-    editionAlert.hidden =
-      true;
-
-  }
-
-
-  eolNotice.hidden =
-    editionData.eol !== true;
-
-
-  updateInstallButton();
-
-}
-
-
-/* ==========================================================
-   INSTALL BUTTON
-========================================================== */
-
-function updateInstallButton(){
-
-  mainBtn.classList.remove(
-    "unsupported"
-  );
-
-
-  if(!editionData){
-
-    mainBtn.textContent =
-      "Unavailable";
-
-    mainBtn.disabled =
-      true;
-
-    mainBtn.classList.add(
-      "unsupported"
-    );
-
-    findEdition.hidden =
-      false;
-
-    return;
-
-  }
-
-
-  if(editionData.eol === true){
-
-    mainBtn.textContent =
-      "End of Life";
-
-    mainBtn.disabled =
-      true;
-
-    mainBtn.classList.add(
-      "unsupported"
-    );
-
-    findEdition.hidden =
-      true;
-
-    return;
-
-  }
-
-
-  if(!isEditionSupported()){
-
-    mainBtn.textContent =
-      "Unsupported";
-
-    mainBtn.disabled =
-      true;
-
-    mainBtn.classList.add(
-      "unsupported"
-    );
-
-    findEdition.hidden =
-      false;
-
-    return;
-
-  }
-
-
-  const device =
-    getDeviceType();
-
-
-  if(device === "mac"){
-
-    mainBtn.textContent =
-      "Get Skylark";
-
-    mainBtn.disabled =
-      true;
-
-    mainBtn.classList.add(
-      "unsupported"
-    );
-
-    findEdition.hidden =
-      true;
-
-    return;
-
-  }
-
-
-  const downloadLink =
-    getDeviceDownloadLink();
-
-
-  if(!downloadLink){
-
-    if(device === "ipad"){
-
-      mainBtn.textContent =
-        "iPadOS Download Unavailable";
-
-    }
-
-    else{
-
-      mainBtn.textContent =
-        "iOS Download Unavailable";
-
-    }
-
-
-    mainBtn.disabled =
-      true;
-
-    mainBtn.classList.add(
-      "unsupported"
-    );
-
-    findEdition.hidden =
-      true;
-
-    return;
-
-  }
-
-
-  mainBtn.textContent =
-    "Get Skylark";
-
-  mainBtn.disabled =
-    false;
-
-  findEdition.hidden =
-    true;
-
-}
-
-
-/* ==========================================================
-   GET SKYLARK
-========================================================== */
-
-mainBtn.addEventListener(
-  "click",
-  () => {
-
-    if(
-      !editionData ||
-      mainBtn.disabled
-    ){
+  function renderRelease(){
+    $("supportedVersion").textContent = platformLabel();
+    $("skylarkVersion").textContent = editionData.version || "Version unavailable";
+
+    $("macNotice").hidden = currentDevice !== "mac";
+    $("betaNotice").hidden = editionData.beta !== true;
+    $("editionAlert").hidden = editionData.alert !== true;
+    if (editionData.alert === true) $("editionAlertMessage").textContent = editionData.alertMessage || "An active Skylark notice applies to this release.";
+    $("eolNotice").hidden = editionData.eol !== true;
+    findEditionLink.hidden = true;
+
+    if (editionData.eol === true) {
+      disableMainButton("End of Life");
       return;
     }
 
-
-    if(editionData.eol === true){
+    if (!isEditionSupported()) {
+      disableMainButton("Unsupported");
+      findEditionLink.hidden = false;
       return;
     }
 
-
-    if(!isEditionSupported()){
-
-      updateInstallButton();
-
-      return;
-
-    }
-
-
-    const link =
-      getDeviceDownloadLink();
-
-
-    if(!link){
-
-      updateInstallButton();
-
-      return;
-
-    }
-
-
-    window.location.href =
-      link;
-
-  }
-);
-
-
-/* ==========================================================
-   CHANGELOG
-
-   THIS RENDERER SHOULD NOT NEED TO BE EDITED FOR FUTURE
-   CHANGELOG UPDATES.
-========================================================== */
-
-function renderChangelog(){
-
-  changelogContent.innerHTML =
-    "";
-
-
-  const releaseName =
-    document.createElement("h3");
-
-  releaseName.textContent =
-    "Skylark (Edition 27)";
-
-  changelogContent.appendChild(
-    releaseName
-  );
-
-
-  const date =
-    document.createElement("p");
-
-  date.className =
-    "release-date";
-
-  date.textContent =
-    "Launched: " +
-    CHANGELOG.releaseDate;
-
-  changelogContent.appendChild(
-    date
-  );
-
-
-  const title =
-    document.createElement("h4");
-
-  title.textContent =
-    "What’s New";
-
-  changelogContent.appendChild(
-    title
-  );
-
-
-  const list =
-    document.createElement("ul");
-
-
-  CHANGELOG.items.forEach(
-    item => {
-
-      const li =
-        document.createElement("li");
-
-
-      const itemTitle =
-        document.createElement("strong");
-
-      itemTitle.textContent =
-        item.title;
-
-
-      const description =
-        document.createElement("span");
-
-      description.textContent =
-        " — " + item.description;
-
-
-      li.appendChild(
-        itemTitle
-      );
-
-      li.appendChild(
-        description
-      );
-
-      list.appendChild(
-        li
-      );
-
-    }
-  );
-
-
-  changelogContent.appendChild(
-    list
-  );
-
-}
-
-
-/* ==========================================================
-   SETTINGS
-========================================================== */
-
-function openSettings(){
-
-  syncBackgroundButtons();
-
-  mainContent.hidden =
-    true;
-
-  settingsPanel.style.display =
-    "flex";
-
-}
-
-
-function closeSettings(){
-
-  settingsPanel.style.display =
-    "none";
-
-  mainContent.hidden =
-    false;
-
-}
-
-
-/* ==========================================================
-   WHAT'S NEW
-========================================================== */
-
-function openWhatsNew(){
-
-  whatsNewPanel.style.display =
-    "flex";
-
-}
-
-
-function closeWhatsNew(){
-
-  whatsNewPanel.style.display =
-    "none";
-
-}
-
-
-/* ==========================================================
-   REQUIREMENTS
-========================================================== */
-
-function openRequirements(){
-
-  requirementsPanel.style.display =
-    "flex";
-
-}
-
-
-function closeRequirements(){
-
-  requirementsPanel.style.display =
-    "none";
-
-}
-
-
-/* ==========================================================
-   DARK MODE
-========================================================== */
-
-function applyDarkMode(enabled){
-
-  document.body.classList.toggle(
-    "dark",
-    enabled
-  );
-
-
-  darkToggle.checked =
-    enabled;
-
-
-  localStorage.setItem(
-    "darkMode",
-    enabled
-      ? "true"
-      : "false"
-  );
-
-}
-
-
-const savedDarkMode =
-  localStorage.getItem(
-    "darkMode"
-  ) === "true";
-
-
-applyDarkMode(
-  savedDarkMode
-);
-
-
-darkToggle.addEventListener(
-  "change",
-  () => {
-
-    applyDarkMode(
-      darkToggle.checked
-    );
-
-  }
-);
-
-
-/* ==========================================================
-   BACKGROUND
-========================================================== */
-
-function setBodyBackground(url){
-
-  document.body.style.backgroundImage =
-    `url("${url}")`;
-
-}
-
-
-/* ==========================================================
-   BACKGROUND SELECTION
-========================================================== */
-
-function updateBackgroundSelection(name){
-
-  document
-    .querySelectorAll(
-      ".theme-grid button"
-    )
-    .forEach(
-      button => {
-
-        button.classList.toggle(
-          "selected",
-          button.dataset.background ===
-            name
-        );
-
-      }
-    );
-
-}
-
-
-/* ==========================================================
-   SHARED CUSTOM BACKGROUND
-========================================================== */
-
-function getCustomBackground(){
-
-  return localStorage.getItem(
-    "customBackground"
-  );
-
-}
-
-
-function saveCustomBackground(value){
-
-  localStorage.setItem(
-    "customBackground",
-    value
-  );
-
-
-  localStorage.setItem(
-    "backgroundType",
-    "uploaded"
-  );
-
-
-  localStorage.removeItem(
-    "uploadedBackground"
-  );
-
-
-  localStorage.removeItem(
-    "urlBackground"
-  );
-
-}
-
-
-/* ==========================================================
-   SYNC BACKGROUND BUTTONS
-========================================================== */
-
-function syncBackgroundButtons(){
-
-  ochaThemeButton.disabled =
-    !THEMES["おちゃ"];
-
-
-  uploadedImageButton.disabled =
-    !getCustomBackground();
-
-}
-
-
-/* ==========================================================
-   BUILT-IN BACKGROUNDS
-========================================================== */
-
-function applyBackground(name){
-
-  if(name === "default"){
-
-    setBodyBackground(
-      DEFAULT_BG
-    );
-
-
-    localStorage.setItem(
-      "backgroundType",
-      "default"
-    );
-
-
-    localStorage.removeItem(
-      "backgroundTheme"
-    );
-
-
-    updateBackgroundSelection(
-      "default"
-    );
-
-
-    return;
-
-  }
-
-
-  const url =
-    THEMES[name];
-
-
-  if(!url){
-    return;
-  }
-
-
-  setBodyBackground(
-    url
-  );
-
-
-  localStorage.setItem(
-    "backgroundType",
-    "theme"
-  );
-
-
-  localStorage.setItem(
-    "backgroundTheme",
-    name
-  );
-
-
-  updateBackgroundSelection(
-    name
-  );
-
-}
-
-
-/* ==========================================================
-   YOUR PHOTOS
-========================================================== */
-
-fileInput.addEventListener(
-  "change",
-  event => {
-
-    const file =
-      event.target.files[0];
-
-
-    if(!file){
+    if (currentDevice === "mac") {
+      disableMainButton("Get Skylark");
       return;
     }
 
-
-    if(
-      !file.type.startsWith(
-        "image/"
-      )
-    ){
-
-      showToast(
-        "Please choose an image"
-      );
-
-      fileInput.value =
-        "";
-
+    const download = platformDownload();
+    if (!download) {
+      disableMainButton(currentDevice === "ipad" ? "iPadOS Download Unavailable" : "iOS Download Unavailable");
       return;
-
     }
 
-
-    const reader =
-      new FileReader();
-
-
-    reader.onload =
-      event => {
-
-        const result =
-          event.target.result;
-
-
-        try{
-
-          saveCustomBackground(
-            result
-          );
-
-
-          setBodyBackground(
-            result
-          );
-
-
-          syncBackgroundButtons();
-
-
-          updateBackgroundSelection(
-            "uploaded"
-          );
-
-        }
-
-        catch(error){
-
-          console.warn(
-            "Could not save custom background:",
-            error
-          );
-
-
-          setBodyBackground(
-            result
-          );
-
-
-          showToast(
-            "Image applied, but it was too large to save"
-          );
-
-        }
-
-
-        fileInput.value =
-          "";
-
-      };
-
-
-    reader.readAsDataURL(
-      file
-    );
-
+    enableMainButton("Get Skylark", download);
   }
-);
 
+  function setHardBlock(title, message){
+    mainContent.hidden = true;
+    hardBlock.hidden = false;
+    $("hardBlockTitle").textContent = title;
+    $("hardBlockMessage").textContent = message;
+  }
 
-/* ==========================================================
-   USE SHARED CUSTOM BACKGROUND
-========================================================== */
+  function normalizeOpacity(value){
+    const number = Number(value);
+    if (!Number.isFinite(number)) return 65;
+    return Math.max(0, Math.min(100, Math.round(number * 2) / 2));
+  }
 
-function useUploadedImage(){
+  function formatOpacity(value){ return Number.isInteger(value) ? String(value) : value.toFixed(1); }
 
-  const custom =
-    getCustomBackground();
+  function updateOpacity(value, persist = true){
+    const opacity = normalizeOpacity(value);
+    const normalized = opacity / 100;
+    const assist = Math.max(0, Math.min(1, (40 - opacity) / 40));
+    root.style.setProperty("--card-opacity", normalized.toFixed(3));
+    root.style.setProperty("--slider-progress", `${opacity}%`);
+    root.style.setProperty("--readability-assist", body.classList.contains("readability-off") ? "0" : assist.toFixed(3));
+    opacitySlider.value = opacity;
+    opacityValueButton.textContent = `${formatOpacity(opacity)}%`;
+    opacityWarning.classList.toggle("warning-visible", opacity < 50);
+    document.querySelectorAll("#opacityTicks i").forEach(tick => {
+      tick.classList.toggle("passed", Number(tick.dataset.value) <= opacity);
+    });
+    document.querySelectorAll(".opacity-card").forEach(card => card.classList.toggle("glass-off", opacity === 0));
+    if (persist) safeStorageSet("uiOpacity", String(opacity));
+  }
 
+  function buildTicks(){
+    const holder = $("opacityTicks");
+    holder.textContent = "";
+    for (let i = 0; i <= 100; i += 5) {
+      const tick = document.createElement("i");
+      tick.style.left = `${i}%`;
+      tick.dataset.value = String(i);
+      holder.appendChild(tick);
+    }
+  }
 
-  if(!custom){
+  function applyDarkMode(enabled, persist = true){
+    body.classList.toggle("dark", enabled);
+    $("darkModeToggle").checked = enabled;
+    if (persist) safeStorageSet("darkMode", enabled ? "1" : "0");
+    updateOpacity(opacitySlider.value, false);
+  }
 
+  function applyReadability(enabled, persist = true){
+    body.classList.toggle("readability-off", !enabled);
+    $("readabilityToggle").checked = enabled;
+    if (persist) safeStorageSet("readabilityHighlights", enabled ? "1" : "0");
+    updateOpacity(opacitySlider.value, false);
+  }
+
+  function setBackground(url, type, themeName, persist = true){
+    wallpaper.style.backgroundImage = `url("${String(url).replace(/"/g, "%22")}")`;
+    if (persist) {
+      safeStorageSet("backgroundType", type);
+      safeStorageSet("selectedTheme", themeName || "Default");
+    }
     syncBackgroundButtons();
-
-    return;
-
   }
 
-
-  setBodyBackground(
-    custom
-  );
-
-
-  localStorage.setItem(
-    "backgroundType",
-    "uploaded"
-  );
-
-
-  updateBackgroundSelection(
-    "uploaded"
-  );
-
-}
-
-
-/* ==========================================================
-   IMAGE URL
-========================================================== */
-
-function openURL(){
-
-  urlError.hidden =
-    true;
-
-
-  urlPopup.style.display =
-    "flex";
-
-
-  setTimeout(
-    () => {
-
-      urlInput.focus();
-
-    },
-    100
-  );
-
-}
-
-
-function closeURL(){
-
-  urlPopup.style.display =
-    "none";
-
-}
-
-
-/* ==========================================================
-   PASTE URL
-========================================================== */
-
-async function pasteURL(){
-
-  try{
-
-    const text =
-      await navigator.clipboard.readText();
-
-
-    urlInput.value =
-      text.trim();
-
-
-    urlError.hidden =
-      true;
-
+  function setCustomBackground(dataUrl){
+    safeStorageSet("customBackground", dataUrl);
+    setBackground(dataUrl, "uploaded", "Uploaded Image");
+    syncCustomPreview();
   }
 
-  catch(error){
-
-    urlError.textContent =
-      "Clipboard access was not allowed.";
-
-
-    urlError.hidden =
-      false;
-
-  }
-
-}
-
-
-/* ==========================================================
-   APPLY IMAGE URL
-========================================================== */
-
-function applyURL(){
-
-  const url =
-    urlInput.value.trim();
-
-
-  if(!url){
-
-    urlError.textContent =
-      "Enter an image URL.";
-
-
-    urlError.hidden =
-      false;
-
-
-    return;
-
-  }
-
-
-  const image =
-    new Image();
-
-
-  image.onload =
-    () => {
-
-      try{
-
-        saveCustomBackground(
-          url
-        );
-
-      }
-
-      catch(error){
-
-        urlError.textContent =
-          "That image could not be saved.";
-
-
-        urlError.hidden =
-          false;
-
-
-        return;
-
-      }
-
-
-      setBodyBackground(
-        url
-      );
-
-
-      syncBackgroundButtons();
-
-
-      updateBackgroundSelection(
-        "uploaded"
-      );
-
-
-      urlError.hidden =
-        true;
-
-
-      urlInput.value =
-        "";
-
-
-      closeURL();
-
-    };
-
-
-  image.onerror =
-    () => {
-
-      urlError.textContent =
-        "That image could not be loaded.";
-
-
-      urlError.hidden =
-        false;
-
-    };
-
-
-  image.src =
-    url;
-
-}
-
-
-urlInput.addEventListener(
-  "input",
-  () => {
-
-    urlError.hidden =
-      true;
-
-  }
-);
-
-
-/* ==========================================================
-   RESTORE BACKGROUND
-========================================================== */
-
-function restoreBackground(){
-
-  let type =
-    localStorage.getItem(
-      "backgroundType"
-    );
-
-
-  let custom =
-    getCustomBackground();
-
-
-  if(
-    !custom &&
-    type === "uploaded"
-  ){
-
-    const oldUpload =
-      localStorage.getItem(
-        "uploadedBackground"
-      );
-
-
-    if(oldUpload){
-
-      try{
-
-        saveCustomBackground(
-          oldUpload
-        );
-
-
-        custom =
-          oldUpload;
-
-
-        type =
-          "uploaded";
-
-      }
-
-      catch(error){}
-
+  function migrateCustomBackground(){
+    if (safeStorageGet("customBackground")) return;
+    const oldUpload = safeStorageGet("uploadedBackground");
+    const oldUrl = safeStorageGet("urlBackground");
+    const candidate = oldUrl || oldUpload;
+    if (candidate) {
+      safeStorageSet("customBackground", candidate);
+      safeStorageRemove("uploadedBackground");
+      safeStorageRemove("urlBackground");
     }
-
   }
 
-
-  if(
-    !custom &&
-    type === "url"
-  ){
-
-    const oldURL =
-      localStorage.getItem(
-        "urlBackground"
-      );
-
-
-    if(oldURL){
-
-      try{
-
-        saveCustomBackground(
-          oldURL
-        );
-
-
-        custom =
-          oldURL;
-
-
-        type =
-          "uploaded";
-
-      }
-
-      catch(error){}
-
+  function syncCustomPreview(){
+    const custom = safeStorageGet("customBackground");
+    const button = $("uploadedThemeButton");
+    const image = $("uploadedThemeThumb");
+    const placeholder = $("uploadedThemePlaceholder");
+    button.disabled = !custom;
+    if (custom) {
+      image.src = custom;
+      image.hidden = false;
+      placeholder.hidden = true;
+    } else {
+      image.removeAttribute("src");
+      image.hidden = true;
+      placeholder.hidden = false;
     }
-
   }
 
-
-  if(
-    type === "uploaded" &&
-    custom
-  ){
-
-    setBodyBackground(
-      custom
-    );
-
-
-    updateBackgroundSelection(
-      "uploaded"
-    );
-
-
-    syncBackgroundButtons();
-
-
-    return;
-
+  function syncBackgroundButtons(){
+    const selected = safeStorageGet("selectedTheme") || "Default";
+    document.querySelectorAll(".theme-button").forEach(btn => btn.classList.toggle("selected", btn.dataset.theme === selected));
   }
 
+  function restoreBackground(){
+    migrateCustomBackground();
+    $("defaultThemeThumb").src = DEFAULT_BG;
+    syncCustomPreview();
+    const selected = safeStorageGet("selectedTheme") || "Default";
+    if (selected === "Uploaded Image") {
+      const custom = safeStorageGet("customBackground");
+      if (custom) return setBackground(custom, "uploaded", selected, false);
+    }
+    if (THEMES[selected]) return setBackground(THEMES[selected], "theme", selected, false);
+    setBackground(DEFAULT_BG, "default", "Default", false);
+  }
 
-  if(type === "theme"){
+  function openPanel(id){
+    const panel = $(id);
+    if (!panel) return;
+    panel.hidden = false;
+    panel.setAttribute("aria-hidden", "false");
+    body.classList.add("modal-open");
+    requestAnimationFrame(() => panel.classList.add("visible"));
+  }
 
-    const theme =
-      localStorage.getItem(
-        "backgroundTheme"
-      );
+  function closePanel(id){
+    const panel = $(id);
+    if (!panel) return;
+    panel.classList.remove("visible");
+    panel.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      panel.hidden = true;
+      if (!document.querySelector(".panel-layer.visible, .mini-layer.visible")) body.classList.remove("modal-open");
+    }, 170);
+  }
 
+  function openMini(id){
+    const layer = $(id);
+    layer.hidden = false;
+    layer.setAttribute("aria-hidden", "false");
+    body.classList.add("modal-open");
+    requestAnimationFrame(() => layer.classList.add("visible"));
+  }
 
-    if(
-      theme &&
-      THEMES[theme]
-    ){
+  function closeMini(id){
+    const layer = $(id);
+    layer.classList.remove("visible");
+    layer.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      layer.hidden = true;
+      if (!document.querySelector(".panel-layer.visible, .mini-layer.visible")) body.classList.remove("modal-open");
+    }, 150);
+  }
 
-      setBodyBackground(
-        THEMES[theme]
-      );
+  function renderChangelog(){
+    $("releaseDate").textContent = CHANGELOG.releaseDate;
+    const holder = $("changelog");
+    holder.textContent = "";
+    CHANGELOG.items.forEach(item => {
+      const entry = document.createElement("article");
+      entry.className = "changelog-item";
+      const title = document.createElement("h3");
+      const description = document.createElement("p");
+      title.textContent = item.title;
+      description.textContent = item.description;
+      entry.append(title, description);
+      holder.appendChild(entry);
+    });
+  }
 
+  function isStandalone(){
+    return window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
+  }
 
-      updateBackgroundSelection(
-        theme
-      );
+  function maybeShowHomePromo(){
+    if (safeStorageGet(HOME_PROMO_DISMISS_KEY) === "1" || isStandalone()) return;
+    if (!["iphone", "ipad"].includes(currentDevice) || !currentOS || currentOS[0] < 15) return;
+    if (currentOS[0] >= 26) $("homePromoText").textContent = "In the Share menu, choose Add to Home Screen and enable Open as Web App for faster access.";
+    const promo = $("homePromo");
+    promo.hidden = false;
+    requestAnimationFrame(() => promo.classList.add("show"));
+  }
 
+  function dismissHomePromo(direction = 1){
+    safeStorageSet(HOME_PROMO_DISMISS_KEY, "1");
+    const promo = $("homePromo");
+    promo.style.transform = `translateX(${direction * 120}%)`;
+    promo.style.opacity = "0";
+    setTimeout(() => { promo.hidden = true; }, 220);
+  }
 
-      syncBackgroundButtons();
+  function installPromoSwipe(){
+    const promo = $("homePromo");
+    let startX = null;
+    promo.addEventListener("touchstart", e => { startX = e.touches[0]?.clientX ?? null; }, { passive:true });
+    promo.addEventListener("touchend", e => {
+      if (startX === null) return;
+      const endX = e.changedTouches[0]?.clientX ?? startX;
+      const delta = endX - startX;
+      if (Math.abs(delta) > 55) dismissHomePromo(delta > 0 ? 1 : -1);
+      startX = null;
+    }, { passive:true });
+  }
 
+  function bindEvents(){
+    document.querySelectorAll("[data-open-panel]").forEach(btn => btn.addEventListener("click", () => openPanel(btn.dataset.openPanel)));
+    document.querySelectorAll("[data-close-panel]").forEach(btn => btn.addEventListener("click", () => closePanel(btn.dataset.closePanel)));
+    document.querySelectorAll("[data-close-mini]").forEach(btn => btn.addEventListener("click", () => closeMini(btn.dataset.closeMini)));
 
+    document.querySelectorAll(".panel-layer, .mini-layer").forEach(layer => layer.addEventListener("click", e => { if (e.target === layer) layer.classList.contains("panel-layer") ? closePanel(layer.id) : closeMini(layer.id); }));
+
+    $("darkModeToggle").addEventListener("change", e => applyDarkMode(e.target.checked));
+    $("readabilityToggle").addEventListener("change", e => applyReadability(e.target.checked));
+    opacitySlider.addEventListener("input", e => updateOpacity(e.target.value));
+
+    opacityValueButton.addEventListener("click", () => {
+      $("opacityExactInput").value = normalizeOpacity(opacitySlider.value);
+      openMini("opacityPopup");
+      setTimeout(() => $("opacityExactInput").select(), 40);
+    });
+
+    $("opacityForm").addEventListener("submit", e => {
+      e.preventDefault();
+      updateOpacity($("opacityExactInput").value);
+      closeMini("opacityPopup");
+    });
+
+    document.querySelectorAll(".theme-button").forEach(btn => btn.addEventListener("click", () => {
+      const name = btn.dataset.theme;
+      if (name === "Default") setBackground(DEFAULT_BG, "default", name);
+      else if (name === "Uploaded Image") {
+        const custom = safeStorageGet("customBackground");
+        if (custom) setBackground(custom, "uploaded", name);
+      } else if (THEMES[name]) setBackground(THEMES[name], "theme", name);
+    }));
+
+    $("photoInput").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) return showToast("Please choose an image file.");
+      const reader = new FileReader();
+      reader.onload = () => { setCustomBackground(reader.result); showToast("Background updated."); };
+      reader.onerror = () => showToast("That image could not be loaded.");
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    $("openUrlPopup").addEventListener("click", () => openMini("urlPopup"));
+    $("urlForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const value = $("urlInput").value.trim();
+      try {
+        const parsed = new URL(value);
+        if (!/^https?:$/.test(parsed.protocol)) throw new Error();
+        setCustomBackground(parsed.href);
+        $("urlInput").value = "";
+        closeMini("urlPopup");
+        showToast("Background updated.");
+      } catch { showToast("Enter a valid http or https image URL."); }
+    });
+
+    $("dismissHomePromo").addEventListener("click", () => dismissHomePromo(1));
+    installPromoSwipe();
+
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const mini = document.querySelector(".mini-layer.visible");
+      if (mini) return closeMini(mini.id);
+      const panel = document.querySelector(".panel-layer.visible");
+      if (panel) closePanel(panel.id);
+    });
+  }
+
+  async function loadEdition(){
+    const access = getSiteAccess();
+    if (access.error) return location.replace(ERROR_URL);
+    if (!access.allowed) {
+      setHardBlock("Unsupported Device", access.reason);
+      loadComplete = true;
       return;
-
     }
 
-  }
-
-
-  setBodyBackground(
-    DEFAULT_BG
-  );
-
-
-  updateBackgroundSelection(
-    "default"
-  );
-
-
-  syncBackgroundButtons();
-
-}
-
-
-/* ==========================================================
-   UI OPACITY
-========================================================== */
-
-function applyOpacity(value){
-
-  let numericValue =
-    Math.round(
-      Number(value)
-    );
-
-
-  if(
-    !Number.isFinite(
-      numericValue
-    )
-  ){
-    numericValue = 65;
-  }
-
-
-  numericValue =
-    Math.max(
-      0,
-      Math.min(
-        100,
-        numericValue
-      )
-    );
-
-
-  const normalized =
-    numericValue / 100;
-
-
-  document.documentElement
-    .style
-    .setProperty(
-      "--card-opacity",
-      normalized
-    );
-
-
-  document.documentElement
-    .style
-    .setProperty(
-      "--slider-progress",
-      numericValue + "%"
-    );
-
-
-  document
-    .querySelectorAll(
-      ".opacity-card"
-    )
-    .forEach(
-      card => {
-
-        card.classList.toggle(
-          "glass-off",
-          numericValue === 0
-        );
-
-      }
-    );
-
-
-  opacitySlider.value =
-    numericValue;
-
-
-  opacityValue.textContent =
-    numericValue + "%";
-
-
-  /*
-    IMPORTANT:
-    We do not use hidden here.
-
-    The warning's space remains reserved so changing opacity
-    cannot push the slider or Done button around.
-  */
-
-  opacityWarning.classList.toggle(
-    "warning-visible",
-    numericValue < 50
-  );
-
-
-  localStorage.setItem(
-    "uiOpacity",
-    String(numericValue)
-  );
-
-}
-
-
-/* ==========================================================
-   RESTORE OPACITY
-========================================================== */
-
-const savedOpacity =
-  localStorage.getItem(
-    "uiOpacity"
-  );
-
-
-const initialOpacity =
-  savedOpacity !== null
-    ? Number(savedOpacity)
-    : 65;
-
-
-applyOpacity(
-  initialOpacity
-);
-
-
-opacitySlider.addEventListener(
-  "input",
-  () => {
-
-    applyOpacity(
-      opacitySlider.value
-    );
-
-  }
-);
-
-
-/* ==========================================================
-   EXACT OPACITY
-========================================================== */
-
-opacityValue.addEventListener(
-  "click",
-  () => {
-
-    opacityInputError.hidden =
-      true;
-
-
-    opacityInput.value =
-      opacitySlider.value;
-
-
-    opacityPopup.style.display =
-      "flex";
-
-
-    setTimeout(
-      () => {
-
-        opacityInput.focus();
-
-        opacityInput.select();
-
-      },
-      100
-    );
-
-  }
-);
-
-
-function closeOpacityPopup(){
-
-  opacityPopup.style.display =
-    "none";
-
-}
-
-
-function applyExactOpacity(){
-
-  const raw =
-    opacityInput.value.trim();
-
-
-  if(raw === ""){
-
-    opacityInputError.textContent =
-      "Enter a value from 0 to 100.";
-
-
-    opacityInputError.hidden =
-      false;
-
-
-    return;
-
-  }
-
-
-  const value =
-    Number(raw);
-
-
-  if(
-    !Number.isFinite(value) ||
-    value < 0 ||
-    value > 100
-  ){
-
-    opacityInputError.textContent =
-      "Opacity must be between 0 and 100.";
-
-
-    opacityInputError.hidden =
-      false;
-
-
-    return;
-
-  }
-
-
-  applyOpacity(
-    Math.round(value)
-  );
-
-
-  closeOpacityPopup();
-
-}
-
-
-opacityInput.addEventListener(
-  "input",
-  () => {
-
-    opacityInputError.hidden =
-      true;
-
-  }
-);
-
-
-opacityInput.addEventListener(
-  "keydown",
-  event => {
-
-    if(event.key === "Enter"){
-
-      applyExactOpacity();
-
+    try {
+      const response = await fetch(EDITIONS_JSON, { cache:"no-store" });
+      if (!response.ok) throw new Error("Master file unavailable");
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("Invalid master file");
+      editionData = data.find(item => item.edition === EDITION_NAME);
+      if (!editionData) throw new Error("Edition missing");
+      hardBlock.hidden = true;
+      mainContent.hidden = false;
+      renderRelease();
+      loadComplete = true;
+      setTimeout(maybeShowHomePromo, 650);
+    } catch {
+      location.replace(ERROR_URL);
     }
-
   }
-);
 
+  function init(){
+    $("copyrightYear").textContent = new Date().getFullYear();
+    buildTicks();
+    renderChangelog();
+    bindEvents();
+    restoreBackground();
 
-/* ==========================================================
-   CLOSE PANELS BY TAPPING OUTSIDE
-========================================================== */
+    const savedOpacity = normalizeOpacity(safeStorageGet("uiOpacity") ?? 65);
+    const savedDark = safeStorageGet("darkMode");
+    const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+    applyDarkMode(savedDark === null ? !!prefersDark : savedDark === "1", false);
+    applyReadability(safeStorageGet("readabilityHighlights") !== "0", false);
+    updateOpacity(savedOpacity, false);
 
-settingsPanel.addEventListener(
-  "click",
-  event => {
-
-    if(event.target === settingsPanel){
-      closeSettings();
-    }
-
+    setTimeout(() => { if (!loadComplete) location.replace(ERROR_URL); }, 30000);
+    loadEdition();
   }
-);
 
-
-whatsNewPanel.addEventListener(
-  "click",
-  event => {
-
-    if(event.target === whatsNewPanel){
-      closeWhatsNew();
-    }
-
-  }
-);
-
-
-requirementsPanel.addEventListener(
-  "click",
-  event => {
-
-    if(event.target === requirementsPanel){
-      closeRequirements();
-    }
-
-  }
-);
-
-
-urlPopup.addEventListener(
-  "click",
-  event => {
-
-    if(event.target === urlPopup){
-      closeURL();
-    }
-
-  }
-);
-
-
-opacityPopup.addEventListener(
-  "click",
-  event => {
-
-    if(event.target === opacityPopup){
-      closeOpacityPopup();
-    }
-
-  }
-);
-
-
-/* ==========================================================
-   INITIALIZE
-========================================================== */
-
-renderChangelog();
-
-restoreBackground();
-
-syncBackgroundButtons();
-
-
-if(applySiteGate()){
-
-  loadEdition();
-
-}
-
-else{
-
-  clearTimeout(
-    loadingTimeout
-  );
-
-}
-
+  init();
+})();
 </script>
-
 </body>
 </html>
