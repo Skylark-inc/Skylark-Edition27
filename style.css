@@ -140,3 +140,66 @@ h1,h2,h3,p{margin:0}
 @media(max-width:360px){.card{padding:26px 20px}.hero-copy h1{font-size:27px}.panel-card{padding:19px}.theme-button{padding:8px}.theme-thumb,.custom-thumb-placeholder{width:28px;height:28px;flex-basis:28px}.action-grid{gap:8px}}
 @media(min-width:700px){.card{width:min(76vw,440px)}.panel-card{width:min(72vw,410px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.001ms!important;animation-duration:.001ms!important}}
+
+/* Release page v2.0.2 refinements */
+.panel-layer{
+  place-items:start center;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.panel-card{
+  max-height:none;
+  margin:auto 0;
+  contain:layout style;
+}
+.settings-card{
+  overflow:visible;
+}
+.opacity-section{
+  padding-bottom:2px;
+}
+.range-labels{
+  margin-top:-4px;
+  min-height:34px;
+  align-items:start;
+}
+.range-labels button{
+  min-width:44px;
+  min-height:34px;
+  padding:4px 6px 10px;
+  border:0;
+  background:transparent;
+  color:var(--secondary-text);
+  font:inherit;
+  font-size:10px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.range-labels button:first-child{justify-self:start;text-align:left}
+.range-labels button:nth-child(2),.range-labels button:nth-child(3),.range-labels button:nth-child(4){justify-self:center;text-align:center}
+.range-labels button:last-child{justify-self:end;text-align:right}
+.range-labels button:active{color:var(--accent);transform:scale(.94)}
+
+@media (hover:hover) and (pointer:fine){
+  .range-labels button:hover{color:var(--accent)}
+  .button:hover:not(.disabled),.theme-button:hover:not(:disabled),.icon-button:hover,.value-pill:hover{filter:brightness(1.03)}
+}
+
+@media (max-height:760px){
+  .panel-layer{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .panel-card{margin:0}
+}
+
+@media (orientation:landscape) and (max-height:560px){
+  .page-shell{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .panel-layer{place-items:start center}
+  .panel-card{margin:0}
+}
+
+@media (min-width:1000px){
+  .card{width:min(420px,calc(100vw - 48px))}
+  .panel-card{width:min(410px,calc(100vw - 48px))}
+}

@@ -169,8 +169,12 @@
           <input id="opacitySlider" type="range" min="0" max="100" step="0.5" value="65" aria-label="UI opacity">
           <div class="tick-row" id="opacityTicks" aria-hidden="true"></div>
         </div>
-        <div class="range-labels" aria-hidden="true">
-          <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+        <div class="range-labels" aria-label="Opacity presets">
+          <button type="button" data-opacity-preset="0" aria-label="Set UI opacity to 0 percent">0</button>
+          <button type="button" data-opacity-preset="25" aria-label="Set UI opacity to 25 percent">25</button>
+          <button type="button" data-opacity-preset="50" aria-label="Set UI opacity to 50 percent">50</button>
+          <button type="button" data-opacity-preset="75" aria-label="Set UI opacity to 75 percent">75</button>
+          <button type="button" data-opacity-preset="100" aria-label="Set UI opacity to 100 percent">100</button>
         </div>
         <div class="opacity-warning-slot">
           <p class="opacity-warning" id="opacityWarning">Very low opacity can make controls harder to see. Readability Highlights will increase automatically.</p>
@@ -369,10 +373,25 @@
     return true;
   }
 
+  function formatSupportVersion(value, fallback = "0"){
+    const raw = String(value ?? fallback).trim();
+    if (!raw) return fallback;
+    const parts = raw.split(".").map(part => Number(part));
+    if (!Number.isFinite(parts[0])) return raw;
+    const major = parts[0];
+    const minor = Number.isFinite(parts[1]) ? parts[1] : 0;
+    const patch = Number.isFinite(parts[2]) ? parts[2] : null;
+    return patch && patch !== 0 ? `${major}.${minor}.${patch}` : `${major}.${minor}`;
+  }
+
   function platformLabel(){
-    if (currentDevice === "iphone") return `for iOS ${EDITION_MAJOR}`;
-    if (currentDevice === "ipad") return `for iPadOS ${EDITION_MAJOR}`;
-    return "for macOS";
+    if (currentDevice === "mac") return "for macOS";
+    const platform = currentDevice === "ipad" ? "iPadOS" : "iOS";
+    const min = formatSupportVersion(editionData?.min, `${EDITION_MAJOR}.0`);
+    const maxRaw = editionData?.max;
+    const hasMax = maxRaw !== null && maxRaw !== undefined && String(maxRaw).trim() !== "";
+    const range = hasMax ? `${min} – ${formatSupportVersion(maxRaw)}` : `${min} and later`;
+    return `Supports ${platform} ${range}`;
   }
 
   function platformDownload(){
@@ -662,6 +681,9 @@
     $("darkModeToggle").addEventListener("change", e => applyDarkMode(e.target.checked));
     $("readabilityToggle").addEventListener("change", e => applyReadability(e.target.checked));
     opacitySlider.addEventListener("input", e => updateOpacity(e.target.value));
+    document.querySelectorAll("[data-opacity-preset]").forEach(button => {
+      button.addEventListener("click", () => updateOpacity(button.dataset.opacityPreset));
+    });
 
     opacityValueButton.addEventListener("click", () => {
       $("opacityExactInput").value = normalizeOpacity(opacitySlider.value);
